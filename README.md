@@ -1,9 +1,9 @@
 # File Audit Vault
 
-A lightweight cryptographic file-stamping and integrity verification tool built with Python and Flask. Generate tamper-evident SHA-256 fingerprints, export verifiable JSON proof records, and check files for unauthorized or accidental modifications.
+A lightweight cryptographic file-stamping and verification tool built with Python and Flask. Generate tamper-evident SHA-256 fingerprints, export verifiable JSON proof records and check files for unauthorized or accidental modifications.
 
 **Live Demo:** https://file-audit-vault.onrender.com/  
-*(Note: Hosted on Render's free tier—may take ~30–60 seconds to wake up on first visit.)*
+*(Note: Hosted on Render. May take 30-60 seconds to wake up on first visit.)*
 
 ## Features
 - **In-Memory Web App (`app.py`):** Upload any file in the browser to generate a SHA-256 fingerprint and UTC timestamp, download a standalone `audit_record.json` proof file, and verify files without storing user uploads on the server.
