@@ -2,7 +2,7 @@
 
 A lightweight cryptographic file-stamping and integrity verification tool built with Python and Flask. Generate tamper-evident SHA-256 fingerprints, export verifiable JSON proof records, and check files for unauthorized or accidental modifications.
 
-**Live Demo:** https://YOUR-RENDER-LINK.onrender.com  
+**Live Demo:** https://file-audit-vault.onrender.com/  
 *(Note: Hosted on Render's free tier—may take ~30–60 seconds to wake up on first visit.)*
 
 ## Features
