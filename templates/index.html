@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Audit Vault</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 560px;
+      margin: 32px auto;
+      padding: 0 16px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    h2 { margin-top: 0; font-size: 1.15rem; }
+    label { display: block; margin-top: 12px; font-size: 0.9rem; color: #cbd5e1; }
+    input[type="file"] { margin-top: 6px; }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    code, pre {
+      display: block;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 6px;
+      word-break: break-all;
+      white-space: pre-wrap;
+      margin-top: 8px;
+      color: #38bdf8;
+      font-size: 0.85rem;
+    }
+    .valid { border-left: 4px solid #22c55e; }
+    .tampered, .error { border-left: 4px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <h1>File Audit Vault</h1>
+  <p>Files are hashed in memory and never stored on the server.</p>
+
+  <!-- 1. STAMP SECTION -->
+  <div class="card">
+    <h2>1. Stamp a File</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="stamp" />
+      <label>Select file to fingerprint:</label>
+      <input type="file" name="file" required />
+      <br />
+      <button type="submit">Generate Proof Record</button>
+    </form>
+
+    {% if stamp_record %}
+      <pre id="jsonOutput">{{ stamp_json }}</pre>
+      <button type="button" onclick="downloadRecord()">Download audit_record.json</button>
+    {% endif %}
+  </div>
+
+  <!-- 2. VERIFY SECTION -->
+  <div class="card">
+    <h2>2. Verify a File</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="verify" />
+      <label>Original file to check:</label>
+      <input type="file" name="target_file" required />
+      <label>Matching audit_record.json:</label>
+      <input type="file" name="record_file" accept=".json" required />
+      <br />
+      <button type="submit">Verify Integrity</button>
+    </form>
+
+    {% if verify_result %}
+      <div class="card {{ verify_result.status }}">
+        <strong>{{ verify_result.message }}</strong>
+        {% if verify_result.status == "valid" %}
+          <p>Stamped UTC: {{ verify_result.timestamp }}</p>
+        {% elif verify_result.status == "tampered" %}
+          <code>Expected: {{ verify_result.expected }}</code>
+          <code>Actual:   {{ verify_result.actual }}</code>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    function downloadRecord() {
+      const text = document.getElementById("jsonOutput").textContent;
+      const blob = new Blob([text], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "audit_record.json";
+      link.click();
+    }
+  </script>
+</body>
+</html>
