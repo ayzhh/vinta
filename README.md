@@ -1,6 +1,6 @@
-# File Audit Vault
+# Vinta // File Audit Vault
 
-A lightweight cryptographic file-stamping and verification tool built with Python and Flask. Generate tamper-evident SHA-256 fingerprints, export verifiable JSON proof records and check files for unauthorized or accidental modifications.
+A cryptographic file-stamping and verification tool built with Python and Flask. Generate tamper-evident SHA-256 fingerprints, export verifiable JSON proof records and check files for unauthorized or accidental modifications.
 
 **Live Demo:** https://file-audit-vault.onrender.com/  
 *(Note: Hosted on Render. May take 30-60 seconds to wake up on first visit.)*
