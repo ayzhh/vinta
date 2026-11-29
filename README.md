@@ -1,16 +1,20 @@
 # File Audit Vault
 
-A lightweight, local-first Python CLI tool for generating tamper-evident SHA-256 audit logs and verifying file integrity.
+A lightweight cryptographic file-stamping and integrity verification tool built with Python and Flask. Generate tamper-evident SHA-256 fingerprints, export verifiable JSON proof records, and check files for unauthorized or accidental modifications.
+
+**Live Demo:** https://YOUR-RENDER-LINK.onrender.com  
+*(Note: Hosted on Render's free tier—may take ~30–60 seconds to wake up on first visit.)*
 
 ## Features
-- **Cryptographic Stamping:** Generates a unique SHA-256 fingerprint, byte size, and UTC timestamp for any file.
-- **Persistent Audit Log:** Appends structured verification records to `audit_log.json` without duplicating or uploading your files.
-- **Tamper Detection:** Recalculates a file's fingerprint and compares it against the recorded hash to flag any unauthorized or accidental edits.
+- **In-Memory Web App (`app.py`):** Upload any file in the browser to generate a SHA-256 fingerprint and UTC timestamp, download a standalone `audit_record.json` proof file, and verify files without storing user uploads on the server.
+- **Command-Line Tool (`vault.py`):** Run offline audits directly from the terminal and maintain a persistent `audit_log.json` history.
+- **Tamper Detection:** Recalculates a file's SHA-256 hash and compares it against its recorded proof to flag even a single byte of change.
 
-## Usage
-
-**Stamp a file:**
-```bash
-python vault.py stamp <filename>
-
-	
+## Project Structure
+```text
+├── app.py               # Flask web server (in-memory hashing & verification)
+├── templates/
+│   └── index.html       # Web UI (HTML/CSS + JSON record downloader)
+├── vault.py             # Standalone Python CLI tool
+├── requirements.txt     # Python dependencies (Flask, Gunicorn)
+└── Procfile             # Production server entrypoint for Render
